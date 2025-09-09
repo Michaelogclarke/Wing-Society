@@ -16,10 +16,121 @@ const $$ = (sel, el=document) => [...el.querySelectorAll(sel)];
   });
 })();
 
+//Dark Mode
+var r = document.querySelector(':root')
+
+function darkmode() {
+  r.style.setProperty('--bg', '#0f0f10');
+  r.style.setProperty('--panel','#16171a');
+  r.style.setProperty('--text' , '#f5f7fb');
+  r.style.setProperty('--muted', '#b9c0cc');
+  r.style.setProperty('--brand', '#ff4d2f');
+  r.style.setProperty('--brand-2', '#ffa22f');
+  r.style.setProperty('--border', '#262830');
+}
+function lightmode() {
+  r.style.setProperty('--bg', '#ffffff')
+  r.style.setProperty('--panel', '#ffffff');
+  r.style.setProperty('--text', '#1c1d1f');
+  r.style.setProperty('--muted','#5e6a78');
+  r.style.setproperty('--brand','#c44536'); 
+  r.style.setproperty('--brand-2','#e07a5f'); 
+  r.style.setproperty('--brand-text','#ffffff'); 
+  r.style.setproperty('--border','#e6e8eb');;
+  r.style.setproperty('--hover','#f3f4f6');
+
+}
+//Dev Tools
+document.addEventListener('keydown', recordKey);
+
+function recordKey(e) {
+  if(e.shiftKey && e.which == 65) {
+    darkmode()
+  }
+  else if (e.ctrlKey && e.which == 65) {
+    lightmode()
+  }   
+  }
+
 // Dynamic year
 (() => {
   const y = $('#year');
   if (y) y.textContent = new Date().getFullYear();
+})();
+
+// Theme colours from logo image (/assets/Logo.jpg)
+(() => {
+  const LOGO_SRC = '/assets/Logo.jpg';
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.src = LOGO_SRC;
+  img.onload = () => {
+    try {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
+      const size = 64;
+      canvas.width = size;
+      canvas.height = size;
+      ctx.drawImage(img, 0, 0, size, size);
+      const { data } = ctx.getImageData(0, 0, size, size);
+      const buckets = new Map();
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i+1], b = data[i+2], a = data[i+3];
+        if (a < 200) continue; // skip transparent
+        // quantize to 16 levels per channel
+        const rq = r >> 4, gq = g >> 4, bq = b >> 4;
+        const key = rq + ',' + gq + ',' + bq;
+        const count = (buckets.get(key)?.count || 0) + 1;
+        // dequantize representative colour center
+        const rep = [(rq<<4)+8, (gq<<4)+8, (bq<<4)+8];
+        buckets.set(key, { count, rep });
+      }
+      const entries = [...buckets.values()]
+        .map(({count, rep}) => ({ count, rep, luma: relLuma(rep[0],rep[1],rep[2]), chroma: chroma(rep[0],rep[1],rep[2]) }))
+        // filter out extremes and low chroma (nearly grey)
+        .filter(e => e.luma > 0.12 && e.luma < 0.92 && e.chroma > 18)
+        .sort((a,b) => b.count - a.count);
+
+      let c1 = entries[0]?.rep;
+      let c2 = entries.find(e => !sameColour(e.rep, c1))?.rep;
+      // fallbacks if needed
+      if (!c1) c1 = [255,77,47];
+      if (!c2) c2 = [255,162,47];
+
+      const brand = rgbToHex(c1[0], c1[1], c1[2]);
+      const brand2 = rgbToHex(c2[0], c2[1], c2[2]);
+      const avgLuma = (relLuma(...c1) + relLuma(...c2)) / 2;
+      const brandText = avgLuma > 0.65 ? '#111111' : '#f5f7fb';
+
+      const root = document.documentElement;
+      root.style.setProperty('--brand', brand);
+      root.style.setProperty('--brand-2', brand2);
+      root.style.setProperty('--brand-text', brandText);
+      // Optional: tint focus states or links if desired in future.
+    } catch (e) {
+      // Silent fail; keep defaults
+      console.warn('Theme-from-logo failed', e);
+    }
+  };
+
+  function relLuma(r,g,b){
+    // https://www.w3.org/TR/WCAG20/#relativeluminancedef
+    const srgb = [r,g,b].map(v => v/255).map(v => v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4));
+    return 0.2126*srgb[0] + 0.7152*srgb[1] + 0.0722*srgb[2];
+  }
+  function chroma(r,g,b){
+    const max = Math.max(r,g,b), min = Math.min(r,g,b);
+    return max - min;
+  }
+  function sameColour(a,b){
+    if (!a || !b) return false;
+    return Math.abs(a[0]-b[0])<8 && Math.abs(a[1]-b[1])<8 && Math.abs(a[2]-b[2])<8;
+  }
+  function rgbToHex(r,g,b){
+    const to2 = n => n.toString(16).padStart(2,'0');
+    return `#${to2(r)}${to2(g)}${to2(b)}`;
+  }
 })();
 
 // Hours + live open/closed status
@@ -111,15 +222,14 @@ $$('[data-order]').forEach(a => a.addEventListener('click', (e) => {
 }));
 
 // Cookie consent banner
-(() => {
-  const banner = document.getElementById('cookie-banner');
-  if (!banner) return;
-  const key = 'ws-cookie-consent-v1';
-  const accepted = localStorage.getItem(key);
-  if (!accepted) banner.hidden = false;
-  banner.querySelector('[data-accept-cookies]')?.addEventListener('click', () => {
-    localStorage.setItem(key, 'true');
-    banner.hidden = true;
-  });
-})();
-
+// (() => {
+//   const banner = document.getElementById('cookie-banner');
+//   if (!banner) return;
+//   const key = 'ws-cookie-consent-v1';
+//   const accepted = localStorage.getItem(key);
+//   if (!accepted) banner.hidden = false;
+//   banner.querySelector('[data-accept-cookies]')?.addEventListener('click', () => {
+//     localStorage.setItem(key, 'true');
+//     banner.hidden = true;
+//   });
+// })();

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Events & Bookings | The Wing Society</title>
+  <meta name="description" content="Wing nights, specials, and booking requests at The Wing Society." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a href="/" class="brand"><img src="/assets/logo.svg" alt="The Wing Society logo" width="140" height="40" /></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <ul id="nav-menu">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/menu.html">Menu</a></li>
+        <li><a href="/locations.html">Locations</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div></header>
+
+  <main class="container" id="main">
+    <h1>Events & Bookings</h1>
+    <h2>Upcoming</h2>
+    <ul>
+      <li><strong>Wing Night — Thursdays:</strong> specials, limited flavours, and giveaways.</li>
+      <li><strong>New Menu Launch:</strong> follow socials for the drop date.</li>
+    </ul>
+
+    <h2>Book a Table or Group</h2>
+    <form action="#" onsubmit="alert('Request received — we\'ll confirm by email.'); return false;">
+      <div style="display:grid;gap:.5rem;max-width:520px">
+        <label>Name <input required></label>
+        <label>Email <input type="email" required></label>
+        <label>Party size <input type="number" min="1" required></label>
+        <label>Date <input type="date" required></label>
+        <label>Notes <textarea rows="4"></textarea></label>
+        <label class="small"><input type="checkbox" required> I agree to the terms.</label>
+        <button class="btn primary" type="submit">Request Booking</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-grid">
+    <div><img src="/assets/logo-mark.svg" alt="Wing Society brand mark" width="48" height="48" /><p class="muted small">© <span id="year"></span> The Wing Society</p></div>
+  </div></footer>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
+

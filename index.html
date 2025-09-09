@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Wing Society | Belfast Wings, Tenders, Fries</title>
+  <meta name="description" content="The Wing Society — bold wings, juicy tenders, crispy fries. Casual, friendly vibes in Belfast. Dine-in, takeaway, delivery." />
+  <meta name="keywords" content="Belfast wings, chicken tenders Belfast, fries, takeaway Belfast, Lisburn Road, Dunbar Street" />
+  <link rel="preload" href="/assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- OpenGraph & Twitter -->
+  <meta property="og:title" content="The Wing Society" />
+  <meta property="og:description" content="Bold wing flavours, generous portions, casual comfort food." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- JSON-LD: LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "The Wing Society",
+    "url": "https://thewingsociety.example",
+    "logo": "/assets/logo.svg",
+    "image": "/assets/hero-wings.jpg",
+    "servesCuisine": ["American", "Chicken", "Wings"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Lisburn Road",
+      "addressLocality": "Belfast",
+      "postalCode": "BT9",
+      "addressCountry": "UK"
+    },
+    "telephone": "+44 0000 000000"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="The Wing Society Home">
+        <img src="/assets/logo.svg" alt="The Wing Society logo" width="140" height="40" />
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+        <ul id="nav-menu">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/menu.html">Menu</a></li>
+          <li><a href="/locations.html">Locations</a></li>
+          <li><a href="/gallery.html">Gallery</a></li>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li class="order-cta"><a href="#order" data-order>Order</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-label="Highlight">
+      <picture>
+        <source srcset="/assets/hero-wings.webp" type="image/webp">
+        <img src="/assets/hero-wings.jpg" alt="Platter of saucy wings, tenders, and fries in a lively restaurant" />
+      </picture>
+      <div class="hero-text">
+        <h1>Bold Wings. Big Smiles.</h1>
+        <p>Casual comfort food with flavour that hits different.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="/menu.html">See the Menu</a>
+          <a class="btn" href="#order" data-order>Order Takeaway</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hours" aria-labelledby="hours-title">
+      <div class="container">
+        <h2 id="hours-title">Today’s Hours</h2>
+        <div class="hours-grid" data-hours>
+          <!-- Filled by script.js from hours.json-like object -->
+        </div>
+        <p class="live-status" aria-live="polite"><span data-open-status>Loading...</span></p>
+      </div>
+    </section>
+
+    <section class="menu-preview" aria-labelledby="menu-preview-title">
+      <div class="container">
+        <h2 id="menu-preview-title">Fan Favourites</h2>
+        <div class="cards">
+          <article class="card">
+            <img src="/assets/wings.jpg" alt="Crispy wings glazed in Japanese Whiskey BBQ sauce" />
+            <h3>Japanese Whiskey BBQ</h3>
+            <p>Sticky-sweet, smoky, with a subtle oak finish.</p>
+          </article>
+          <article class="card">
+            <img src="/assets/tenders.jpg" alt="Golden chicken tenders with dipping sauce" />
+            <h3>Juicy Tenders</h3>
+            <p>Hand-breaded and fried to perfection.</p>
+          </article>
+          <article class="card">
+            <img src="/assets/cheesy-bread.jpg" alt="Cheesy garlic bread pull-apart" />
+            <h3>Cheesy Garlic Bread</h3>
+            <p>Indulgent, garlicky, cheesy goodness for sharing.</p>
+          </article>
+        </div>
+        <p class="center"><a class="btn" href="/menu.html">Explore Full Menu</a></p>
+      </div>
+    </section>
+
+    <section class="promos" aria-labelledby="promos-title">
+      <div class="container">
+        <h2 id="promos-title">What’s New</h2>
+        <div class="grid-2">
+          <div>
+            <article class="promo">
+              <h3>Free Caps with Dinner</h3>
+              <p>Limited run giveaway — grab a cap with any sit-in dinner this week. First come, first served!</p>
+              <a class="btn small" href="https://www.facebook.com/" target="_blank" rel="noopener">See on Facebook</a>
+            </article>
+            <article class="promo">
+              <h3>New Flavours Dropping</h3>
+              <p>We’re testing seasonal sauces — watch Instagram for the reveal.</p>
+              <a class="btn small" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow on Instagram</a>
+            </article>
+          </div>
+          <div>
+            <div class="embed social-embed" aria-label="Instagram feed">
+              <!-- Replace with your embed script or plugin -->
+              <iframe title="Instagram preview" loading="lazy" src="about:blank" aria-hidden="true"></iframe>
+              <p class="muted">Live social feed coming soon.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="order" aria-labelledby="order-title">
+      <div class="container">
+        <h2 id="order-title">Order Takeaway or Delivery</h2>
+        <p>Choose a platform or order in-house.</p>
+        <div class="order-buttons">
+          <a class="btn third" href="#" data-platform="inhouse">Order In‑House</a>
+          <a class="btn third" href="https://www.ubereats.com/" target="_blank" rel="noopener">Uber Eats</a>
+          <a class="btn third" href="https://deliveroo.co.uk/" target="_blank" rel="noopener">Deliveroo</a>
+        </div>
+        <p class="muted">Lisburn Road hatch open during service hours.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img src="/assets/logo-mark.svg" alt="Wing Society brand mark" width="48" height="48" />
+        <p>Bold flavours. Friendly faces. See you soon.</p>
+        <p>
+          <a href="https://wa.me/441234567890" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a> ·
+          <a href="mailto:hello@wingsociety.example">hello@wingsociety.example</a>
+        </p>
+        <p class="muted small">© <span id="year"></span> The Wing Society</p>
+      </div>
+      <div>
+        <h3>Visit Us</h3>
+        <ul>
+          <li><a href="/locations.html#lisburn">Lisburn Road</a></li>
+          <li><a href="/locations.html#dunbar">Dunbar Street</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/events.html">Events</a></li>
+          <li><a href="/jobs.html">Jobs</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="/privacy.html">Privacy & Cookies</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+    <p>We use cookies to improve your experience. By using our site you agree to our <a href="/privacy.html">privacy policy</a>.</p>
+    <button class="btn small" data-accept-cookies>Accept</button>
+  </div>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
+

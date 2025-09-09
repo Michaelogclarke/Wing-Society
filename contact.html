@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | The Wing Society</title>
+  <meta name="description" content="Contact The Wing Society — enquiries, bookings, and feedback." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a href="/" class="brand"><img src="/assets/logo.svg" alt="The Wing Society logo" width="140" height="40" /></a>
+    <nav class="site-nav" aria-label="Primary">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <ul id="nav-menu">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/menu.html">Menu</a></li>
+        <li><a href="/locations.html">Locations</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div></header>
+
+  <main class="container" id="main">
+    <h1>Contact</h1>
+    <p>Phone: <a href="tel:+440000000000">+44 00 0000 0000</a> · Email: <a href="mailto:hello@wingsociety.example">hello@wingsociety.example</a></p>
+    <p>WhatsApp: <a href="https://wa.me/441234567890" target="_blank" rel="noopener">Chat with us</a></p>
+
+    <section>
+      <h2>Send a Message</h2>
+      <form action="#" method="post" onsubmit="alert('Thanks! We\'ll be in touch.'); return false;" aria-describedby="gdpr-note">
+        <div style="display:grid;gap:.5rem;max-width:520px">
+          <label> Name <input type="text" name="name" required /></label>
+          <label> Email <input type="email" name="email" required /></label>
+          <label> Message <textarea name="message" rows="5" required></textarea></label>
+          <label class="small"><input type="checkbox" required /> I consent to my data being used to respond to this enquiry.</label>
+          <button class="btn primary" type="submit">Send</button>
+          <p id="gdpr-note" class="muted small">By submitting you agree to our <a href="/privacy.html">Privacy & Cookies</a>.</p>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Newsletter</h2>
+      <form action="#" method="post" onsubmit="alert('Subscribed!'); return false;">
+        <label>Email <input type="email" required /></label>
+        <button class="btn" type="submit">Subscribe</button>
+        <p class="muted small">We keep your data safe and only email about news and offers.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-grid">
+    <div><img src="/assets/logo-mark.svg" alt="Wing Society brand mark" width="48" height="48" /><p class="muted small">© <span id="year"></span> The Wing Society</p></div>
+    <div><h3>Company</h3><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
+  </div></footer>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
+
